@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extra Runs 2016</title>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts/highcharts.js"></script>
+</head>
+<body>
+
+<h1>Extra Runs 2016</h1>
+
+<div id="container"></div>
+
+<script>
+
+fetch('/api/extra-runs-2016/')
+.then(response => response.json())
+.then(data => {
+
+    const teams = data.map(
+        item => item.bowling_team
+    );
+
+    const extras = data.map(
+        item => item.extra_runs
+    );
+
+    Highcharts.chart('container', {
+
+        chart: {
+            type: 'bar'
+        },
+
+        title: {
+            text: 'Extra Runs Conceded In 2016'
+        },
+
+        xAxis: {
+            categories: teams
+        },
+
+        series: [{
+            name: 'Extra Runs',
+            data: extras
+        }]
+    });
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matches Per Year</title>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts/highcharts.js"></script>
+</head>
+<body>
+
+<h1>Matches Per Year</h1>
+
+<div id="container" style="height:600px;"></div>
+
+<script>
+
+fetch('/api/matches-per-year/')
+.then(response => response.json())
+.then(data => {
+
+    const years = data.map(item => item.season);
+    const matches = data.map(item => item.matches);
+
+    Highcharts.chart('container', {
+
+        title: {
+            text: 'Matches Played Per Year'
+        },
+
+        xAxis: {
+            categories: years
+        },
+
+        series: [{
+            name: 'Matches',
+            data: matches
+        }]
+    });
+
+});
+
+</script>
+
+</body>
+</html>

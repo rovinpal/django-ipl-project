@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matches Won Per Team</title>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts/highcharts.js"></script>
+</head>
+<body>
+
+<h1>Matches Won Per Team</h1>
+
+<div id="container"></div>
+
+<script>
+
+fetch('/api/matches-won-per-team/')
+.then(response => response.json())
+.then(data => {
+
+    const categories = data.map(
+        item => `${item.season} - ${item.winner}`
+    );
+
+    const wins = data.map(
+        item => item.wins
+    );
+
+    Highcharts.chart('container', {
+
+        chart: {
+            type: 'column'
+        },
+
+        title: {
+            text: 'Matches Won Per Team Per Year'
+        },
+
+        xAxis: {
+            categories: categories
+        },
+
+        series: [{
+            name: 'Wins',
+            data: wins
+        }]
+    });
+
+});
+
+</script>
+
+</body>
+</html>
